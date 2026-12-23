@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "critical-droplets"
+version = "1.0.0"
+description = "Equation of state of the three-dimensional Ising class, decay of metastable states, and hard spheres at negative activity"
+readme = "critical_droplets/README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alan Zhang" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Physics"]
+
+[project.optional-dependencies]
+solver = ["mpmath>=1.3", "scipy>=1.11"]
+
+[project.urls]
+Repository = "https://github.com/Ailun-Zhang/3d-ising-hard-spheres"
+
+[tool.hatch.build.targets.wheel]
+packages = ["critical_droplets"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data/numbers.toml" = "critical_droplets/data/numbers.toml"
+
+[tool.hatch.build.targets.sdist]
+include = ["/critical_droplets", "/data/numbers.toml", "/LICENSE"]

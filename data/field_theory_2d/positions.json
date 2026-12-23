@@ -1,0 +1,9 @@
+{
+ "about": "Critical points xi_n = h/m^(15/8) of the Ising field theory continued around h = 0: |xi|, arg xi (degrees) and their errors.  n = 1: exact (Yang-Lee edge).  n = 2: largest circumference of critical_points.jsonl with an error below 0.003.  n = 3 ... 6: plateau in the circumference, truncation levels 12 and 20 (n = 5, 6 mainly from level 12).",
+ "1": [0.189353, 247.5, 0, 0],
+ "2": [0.0931131, 256.6866, 0.00002, 0.012],
+ "3": [0.06178, 260.25, 0.00001, 0.05],
+ "4": [0.04624, 262.2, 0.00003, 0.1],
+ "5": [0.03693, 263.42, 0.00003, 0.08],
+ "6": [0.03076, 264.27, 0.00004, 0.09]
+}

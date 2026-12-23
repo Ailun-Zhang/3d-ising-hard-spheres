@@ -1,0 +1,91 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper to which it belongs (see preferred-citation and references) and this repository."
+type: software
+title: "The 3D Ising Critical Point from Hard Spheres: Code, Data, and Formal Proofs"
+abstract: >-
+  Programs, data, and Lean proofs for seven papers: the critical exponents of the three-dimensional Ising model from
+  the critical point of hard spheres; the equation of state of the Ising class from critical droplets; the distances of
+  bubbles in a decaying false vacuum from the masses of the mesons; a theorem on the end of the metastable state in the
+  Ising model with clusters of restricted size at low temperature; the positivity of the high-field expansion on the Bethe
+  lattice; a theorem on hard bodies of fluctuating size and shape near their critical point; and the analyticity of the
+  energy of the false vacuum of phi^3 theory in one and two dimensions.
+license: MIT
+repository-code: "https://github.com/Ailun-Zhang/3d-ising-hard-spheres"
+url: "https://github.com/Ailun-Zhang/3d-ising-hard-spheres"
+authors:
+  - family-names: Zhang
+    given-names: Alan
+    affiliation: "Department of Physics and Astronomy, McMaster University, and Perimeter Institute for Theoretical Physics"
+    orcid: "https://orcid.org/0009-0000-1187-0755"
+keywords:
+  - Ising model
+  - critical phenomena
+  - critical exponents
+  - equation of state
+  - metastability
+  - nucleation
+  - hard spheres
+  - Yang-Lee edge singularity
+  - false vacuum decay
+  - confinement of domain walls
+  - hard-core lattice gas
+  - Bethe lattice
+  - high-field expansion
+preferred-citation:
+  type: article
+  title: "The 3D Ising Critical Point from Hard Spheres"
+  authors:
+    - family-names: Zhang
+      given-names: Alan
+      orcid: "https://orcid.org/0009-0000-1187-0755"
+  year: 2026
+  doi: "10.5281/zenodo.25534626"
+references:
+  - type: article
+    title: "Critical droplets as hard spheres: Exponents and equation of state of the Ising universality class"
+    authors:
+      - family-names: Zhang
+        given-names: Alan
+        orcid: "https://orcid.org/0009-0000-1187-0755"
+    year: 2026
+    doi: "10.5281/zenodo.25534725"
+  - type: article
+    title: "Mesons Set the Distance between Vacuum Bubbles"
+    authors:
+      - family-names: Zhang
+        given-names: Alan
+        orcid: "https://orcid.org/0009-0000-1187-0755"
+    year: 2026
+    doi: "10.5281/zenodo.25534764"
+  - type: article
+    title: "Hard cubes and the end of the metastable state in the Ising model"
+    authors:
+      - family-names: Zhang
+        given-names: Alan
+        orcid: "https://orcid.org/0009-0000-1187-0755"
+    year: 2026
+    doi: "10.5281/zenodo.25534805"
+  - type: article
+    title: "Positivity of the high-field expansion of the Ising model on the Bethe lattice"
+    authors:
+      - family-names: Zhang
+        given-names: Alan
+        orcid: "https://orcid.org/0009-0000-1187-0755"
+    year: 2026
+    doi: "10.5281/zenodo.25534818"
+  - type: article
+    title: "Hard bodies of fluctuating size and shape near their critical point"
+    authors:
+      - family-names: Zhang
+        given-names: Alan
+        orcid: "https://orcid.org/0009-0000-1187-0755"
+    year: 2026
+    doi: "10.5281/zenodo.25535526"
+  - type: article
+    title: "The false vacuum of φ³ theory is an equilibrium state"
+    authors:
+      - family-names: Zhang
+        given-names: Alan
+        orcid: "https://orcid.org/0009-0000-1187-0755"
+    year: 2026
+    doi: "10.5281/zenodo.25540701"

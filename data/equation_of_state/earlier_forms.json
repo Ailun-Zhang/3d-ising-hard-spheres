@@ -1,0 +1,7 @@
+{
+ "about": "Published parametric equations of state of the three-dimensional Ising class: M = m0 R^beta theta, t = R (1 - theta^2), H = h0 R^(beta delta) h(theta), h = theta (1 + h3 theta^2 + h5 theta^4 + ...).",
+ "linear model": {"beta": 0.3264187, "delta": 4.789843, "h": [1, -0.7350877979084198], "source": "P. Schofield, J. D. Litster, J. T. Ho, Phys. Rev. Lett. 23, 1098 (1969), with the present exponents: theta_0^2 = (delta-3)/[(delta-1)(1-2 beta)]"},
+ "polynomial, 2002": {"beta": 0.32653, "delta": 4.7893, "h": [1, -0.736743, 0.008904, -0.000472], "source": "M. Campostrini, A. Pelissetto, P. Rossi, E. Vicari, Phys. Rev. E 65, 066127 (2002), Eq. (4.26), Table 5 (k = 3)"},
+ "field theory, 2003": {"beta": 0.3258, "delta": 4.805, "h": [1, -0.76201, 0.00804], "source": "R. Guida, J. Zinn-Justin, Nucl. Phys. B 489, 626 (1997), as written by J. Engels, L. Fromme, M. Seniuch, Nucl. Phys. B 655, 277 (2003), Eq. (62)"},
+ "simulation fit, 2023": {"beta": 0.3258, "delta": 4.805, "h": [1, -0.6274, 0.0536], "source": "F. Karsch, M. Neumann, M. Sarkar, Phys. Rev. D 108, 014505 (2023), Table VI"}
+}

@@ -1,0 +1,27 @@
+# Output of the programs
+/build/
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+/dist/
+*.egg-info/
+
+# Lean build files
+/lean/.lake/
+*.olean
+*.ilean
+
+# OS and editor files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*~
+*.swp
+.vscode/
+.idea/
