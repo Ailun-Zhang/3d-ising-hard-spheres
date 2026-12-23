@@ -206,13 +206,11 @@ if __name__ == '__main__':
     short = lambda w: 16 * np.exp(-6 / w - ln_C_eff(w, s, series)[:, 0].sum(0) - basis(np.array(16 * pi * s / (3 * w))) @ c / (4 * pi * s) ** 2)
     print('C(w) = 16 exp(-6/w): deviation at most %.1f %% for w between 10 and 60, %.1f %% at the edge, w = 13.1 exp(%.2f i)' % (100 * max(abs(short(w) - 1) for w in size), 100 * abs(short(edge) - 1), np.angle(edge)))
     show = lambda t: '%.3f %+.3f i' % (t.real, t.imag)
-    print('\ncomplex barriers       T_3 of the droplet   continued function   difference           momenta in the tetrahedron')
-    for p in points:
-        t, f = complex(*p['T3']), basis(np.array(complex(*p['x']))) @ c
-        print('w = %.1f exp(%.2f i)   %s      %s      %+.3f %+.3f i      %s' % (p['w'], p['phase'], show(t), show(f), (t - f).real, (t - f).imag, ', '.join('%g' % k for k in p['cutoffs'])))
+    print('\ncomplex barriers: T_3 calculated directly, and the function of the real droplets, continued')
     for p in sorted(points, key=lambda p: p['phase']):
-        print('w = %.1f exp(%.2f i), higher momenta:' % (p['w'], p['phase']))
+        print('w = %.1f exp(%.2f i)' % (p['w'], p['phase']))
         values, z = high_momenta(p), np.array(complex(*p['x']))
         for momenta, powers, t in values:
             print('   T_3 = %s   momenta %s, powers %s of 1/kappa' % (show(t), ', '.join('%g' % k for k in momenta), ', '.join(map(str, powers))))
-        print('   mean %s,  continued function %s, its error %.3f' % (show(np.mean([t for *_, t in values])), show(basis(z) @ c), abs(basis(z).conj() @ covariance @ basis(z)) ** 0.5))
+        t, f, error = np.array([t for *_, t in values]), basis(z) @ c, abs(basis(z).conj() @ covariance @ basis(z)) ** 0.5
+        print('   mean %s,  continued function %s, its error %.3f;  difference %.3f, uncertainty %.3f' % (show(t.mean()), show(f), error, abs(t.mean() - f), np.hypot(error, max(abs(t - t.mean())))))
