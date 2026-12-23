@@ -1,5 +1,5 @@
-# Two checks: the formal proofs compile and use the standard axioms only; the package can be installed, and the quick mode of reproduce.py gives the printed values.
-name: Checks
+# The package can be installed, and the quick mode of reproduce.py gives the printed values.
+name: Numerical results
 
 on:
   push:
@@ -15,29 +15,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lean:
-    name: Lean proofs
-    runs-on: ubuntu-latest
-    timeout-minutes: 240 # the first build takes about an hour; its result is cached for the next one
-    env:
-      LEAN_NUM_THREADS: 2 # at most two files at the same time: the largest ones need up to 5 GB each, the machine has 16 GB
-    steps:
-      - name: Free disk space
-        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet && df -h / # software of the runner that is not used here; Lean and Mathlib need 11 GB
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Build with the Mathlib cache
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
-        with:
-          lake-package-directory: lean
-          auto-config: false
-          use-mathlib-cache: true
-          build: true
-      - name: Print the axioms of every main theorem
-        working-directory: lean
-        run: lake env lean Audit.lean
-      - name: Compare the theorems and their axioms with THEOREMS.csv
-        run: python3 lean/verify.py
-
   results:
     name: Quick mode of reproduce.py
     runs-on: ubuntu-latest

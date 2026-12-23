@@ -2,6 +2,8 @@
 
 **Alan Zhang** · McMaster University and Perimeter Institute for Theoretical Physics
 
+[![Lean proofs](https://github.com/Ailun-Zhang/3d-ising-hard-spheres/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/Ailun-Zhang/3d-ising-hard-spheres/actions/workflows/lean.yml) [![Numerical results](https://github.com/Ailun-Zhang/3d-ising-hard-spheres/actions/workflows/results.yml/badge.svg?branch=main)](https://github.com/Ailun-Zhang/3d-ising-hard-spheres/actions/workflows/results.yml)
+
 Reverse the field of a magnet just below its critical temperature. The old state survives until a droplet of the new one is large enough to grow. At complex field these droplets form a gas of hard spheres, and the critical point of this gas yields the critical exponents of the three-dimensional Ising model. [Nothing measured in a magnet is put in.](papers/1_ising_from_hard_spheres/README.md#what-goes-in)
 
 [![One droplet in a magnet, a gas of hard spheres, and its critical point](papers/1_ising_from_hard_spheres/guide.png)](papers/1_ising_from_hard_spheres/README.md)
