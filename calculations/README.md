@@ -4,7 +4,7 @@
 
 ```sh
 pip install -r requirements.txt
-python reproduce.py                    # 15 min: 101 programs, 557 comparisons with the printed values
+python reproduce.py                    # 15 min: 101 programs, 561 comparisons with the printed values
 python reproduce.py --paper 3          # one paper: 2 min
 python reproduce.py --figures          # all figures: 2 min
 python reproduce.py --full -j 3        # also the long calculations: 2 h, up to 3 GB of memory for one program

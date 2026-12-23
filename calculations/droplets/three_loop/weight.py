@@ -13,12 +13,13 @@ which covers the barriers from 9 to 40 at the tension of the magnet.  The coeffi
 ratio of its terms and from the same expansion of the inverse coupling.
 
 At complex field the droplet and its barrier are complex.  Three droplets were calculated directly and are compared with the continuation of T_3.  Their barriers at the tension of the magnet are 13.5 exp(0.2 i), 13.5 exp(0.37 i),
-and 12.6 exp(0.45 i).  Their uncertainty is that of the tetrahedron, whose harmonics end at a momentum kappa: it is extrapolated to large kappa.  For the first droplet it was calculated up to higher momenta as well.
+and 12.6 exp(0.45 i).  Their uncertainty is that of the tetrahedron, whose harmonics end at a momentum kappa: it was calculated up to kappa = 4.5 and is extrapolated to large kappa.
 
     python calculations/droplets/three_loop/weight.py                  2 s: T_3 from the stored droplets, ln C(w) for barriers between 10 and 40, complex barriers, tension of the wall from the droplets alone
     python calculations/droplets/three_loop/weight.py --run 4          9 min: one droplet again (radius 9.5: 45 min), written to build/three_loop
     python calculations/droplets/three_loop/weight.py --complex 13.5 0.2          45 min: one complex droplet again, |w| and phase of w
     python calculations/droplets/three_loop/weight.py --momentum 1.8              4 min: the tetrahedron of the first complex droplet again for one of the momenta 1.8, 2.4, 2.7, 3.1, 3.5, 4.5 (4.5: 80 min)
+    python calculations/droplets/three_loop/weight.py --momentum 2.7 0.37         7 min: the same for another phase, 0.37 or 0.45, and the momenta 2.7, 3.1, 3.5, 4.5
 """
 import json
 import sys
@@ -125,9 +126,15 @@ def complex_droplet(x, cutoffs):
     return higher_orders(out['x'], out['h'], out['L'], out['X2'], sum(terms.values()) + six[4, 5])[1]
 
 
+def tetrahedra(phase):
+    """the tetrahedron of a complex droplet at several momenta: values of the two forms, momenta, and the measure of the last integral"""
+    q = np.load(FOLDER / 'complex_tetrahedron.npz')
+    return {k: q['%s_%g' % (k, phase)] for k in ('cutoffs', 'values', 'kappa', 'measure')}
+
+
 def high_momenta(p):
-    """T_3 of the first complex droplet p from the tetrahedron at higher momenta:  (momenta, powers of 1/kappa in the extrapolation, T_3)"""
-    q, out = np.load(FOLDER / 'complex_tetrahedron.npz'), []
+    """T_3 of the complex droplet p from the tetrahedron at higher momenta:  (momenta, powers of 1/kappa in the extrapolation, T_3)"""
+    q, out = tetrahedra(p['phase']), []
     for first, powers in ((3.1, (4, 5)), (3.1, (3, 4)), (2.7, (4, 5, 6))):
         k = q['cutoffs'] >= first
         t = limits(q['values'][:, k], q['kappa'][k], q['measure'], (powers,))[powers]
@@ -158,8 +165,9 @@ if __name__ == '__main__':
         sys.exit()
     if '--momentum' in sys.argv:
         low_priority()
-        cutoff, start, old = float(sys.argv[sys.argv.index('--momentum') + 1]), time.time(), np.load(FOLDER / 'complex_tetrahedron.npz')
-        bg = with_size(complex(*next(p for p in points if p['phase'] == 0.2)['x'])).bg
+        cutoff, phase = (list(map(float, sys.argv[sys.argv.index('--momentum') + 1:])) + [0.2])[:2]
+        start, old = time.time(), tetrahedra(phase)
+        bg = with_size(complex(*next(p for p in points if p['phase'] == phase)['x'])).bg
         values, _, measure = Tetrahedron(Waves(bg, int(240 * bg.Rr)), n_out=7, out_len=2.0).pieces((cutoff,))
         k = np.flatnonzero(old['cutoffs'] == cutoff)
         print('tetrahedron at the momentum %g: the two forms %s, %s;   largest difference to the stored values %s   (%.0f s)' % (
@@ -202,9 +210,9 @@ if __name__ == '__main__':
     for p in points:
         t, f = complex(*p['T3']), basis(np.array(complex(*p['x']))) @ c
         print('w = %.1f exp(%.2f i)   %s      %s      %+.3f %+.3f i      %s' % (p['w'], p['phase'], show(t), show(f), (t - f).real, (t - f).imag, ', '.join('%g' % k for k in p['cutoffs'])))
-    p = next(p for p in points if p['phase'] == 0.2)
-    print('w = %.1f exp(%.2f i), higher momenta:' % (p['w'], p['phase']))
-    values = high_momenta(p)
-    for momenta, powers, t in values:
-        print('   T_3 = %s   momenta %s, powers %s of 1/kappa' % (show(t), ', '.join('%g' % k for k in momenta), ', '.join(map(str, powers))))
-    print('   mean %s,  continued function %s' % (show(np.mean([t for *_, t in values])), show(basis(np.array(complex(*p['x']))) @ c)))
+    for p in sorted(points, key=lambda p: p['phase']):
+        print('w = %.1f exp(%.2f i), higher momenta:' % (p['w'], p['phase']))
+        values, z = high_momenta(p), np.array(complex(*p['x']))
+        for momenta, powers, t in values:
+            print('   T_3 = %s   momenta %s, powers %s of 1/kappa' % (show(t), ', '.join('%g' % k for k in momenta), ', '.join(map(str, powers))))
+        print('   mean %s,  continued function %s, its error %.3f' % (show(np.mean([t for *_, t in values])), show(basis(z) @ c), abs(basis(z).conj() @ covariance @ basis(z)) ** 0.5))

@@ -195,7 +195,8 @@ QUICK = [
      + [number('C for large barriers, three loops', 'to two loops, #', t['C']), below('C(w) = 16 exp(-6/w), largest deviation in per cent, real barriers', 'deviation at most #', t['short_formula'][0] + 0.5), below('at the edge', 'between 10 and 60, #', t['short_formula'][1] + 0.5)]
      + [number('complex droplet, %s: %s part of T_3' % (name, part), r'\n   mean ' + before + pattern, x, s) for name, before, values in (('calculated', '', t['complex_droplet']), ('function', '.*?function ', (t['complex_function'][0], 6e-4, t['complex_function'][1], 6e-4)))
         for part, pattern, x, s in (('real', '#', *values[:2]), ('imaginary', r'\S+ # i', *values[2:]))]
-     + [number('phase %s, difference of the %s parts' % (phase, part), r'exp\(%s i\) .*? i +.*? i +%s' % (re.escape(phase), pattern), 0, limit + 0.005) for phase in ('0.37', '0.45') for part, pattern, limit in zip(('real', 'imaginary'), ('#', r'\S+ # i'), t['complex_others'])]),
+     + [number('phase %s, difference of the %s parts' % (phase, part), r'exp\(%s i\) .*? i +.*? i +%s' % (re.escape(phase), pattern), 0, limit + 0.005) for phase in ('0.37', '0.45') for part, pattern, limit in zip(('real', 'imaginary'), ('#', r'\S+ # i'), t['complex_others'])]
+     + [number('phase %g, higher momenta: %s part of T_3' % (q[0], part), r'exp\(%.2f i\), higher momenta:.*?mean ' % q[0] + pattern, x, s) for q in t['complex_higher'] for part, pattern, x, s in (('real', '#', *q[1:3]), ('imaginary', r'\S+ # i', *q[3:]))]),
     ('2', 'droplets/three_loop/translations.py', [below('other conditions on the translations, change of X_3', 'of the sum #', 3e-5), number('of a single graph', 'change of a graph #', 0.74, 0.005)]),
     # -------------------------------------------------------------------------------------------------------- contact of two droplets
     ('2', 'droplets/walls/attraction.py', [number('K_0', r'K_0 = #;', P['walls']['K0'], 0.005), number('power of L', r'2 omega #', 0, 0.03)]),

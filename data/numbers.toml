@@ -146,6 +146,7 @@ short_formula = [3, 6]                          # C(w) = 16 exp(-6/w): largest d
 complex_droplet = [-0.373, 0.004, 0.067, 0.008] # T_3 of a droplet with the barrier w = 13.5 exp(0.2 i): real part, imaginary part, and their errors
 complex_function = [-0.369, 0.070]              # the same from the function of real droplets, continued
 complex_others = [0.03, 0.06]                   # two droplets with the phases 0.37 and 0.45, lower momenta: differences to the function, real and imaginary part
+complex_higher = [[0.37, -0.339, 0.004, 0.110, 0.013], [0.45, -0.332, 0.004, 0.144, 0.014]]   # these two with higher momenta, more accurate than in the paper: phase, T_3 as above
 
 [paper.one_function]            # d = 3: one function for all activities, deviation from the law of the gas (per cent, |Y| < 0.05 |Y_c| and up to the critical point), Y/Y_c and p/p_c at the edge
 deviation = [0.4, 1.1]
