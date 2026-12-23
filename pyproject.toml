@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "critical-droplets"
-version = "1.0.0"
+version = "1.0.1"
 description = "Equation of state of the three-dimensional Ising class, decay of metastable states, and hard spheres at negative activity"
 readme = "critical_droplets/README.md"
 license = "MIT"
